@@ -2,17 +2,53 @@ Uygulama adı
 Kanyon İzi
 
 Kısa açıklama
-Dar köprülerde çizgini koru, kızıl kanyonu geç ve kendi süreni geliştir.
+1 MB altı internetsiz ralli oyunu: kokpit sürüş, drift, nitro, 4 araç ve hayalet yarışı!
 
 Tam açıklama
-Kızıl Vadi’de 3,6 kilometrelik bir iniş seni bekliyor. Araban kendiliğinden hızlanırken direksiyonu çevirerek virajı al. Daralan köprüye girerken freni basılı tut, çıkışta bırak. Sabit kayaları ve yolu kesen hareketli engelleri aş.
+Kanyon İzi, 1 MB'ın altındaki ultra hafif boyutuyla anında açılan, sıfır reklamlı ve tamamen çevrimdışı (internetsiz) bir araba yarışı ve ralli deneyimidir.
 
-Ay Geçidi parkurunda yıldızların altında farklı virajları ve engel yerleşimini keşfet. Her parkurun sekiz etabı aynı sırayla gelir. İlk denemede parkuru öğren, bir sonrakinde fren noktalarını değiştirerek rekorunu kovala. Yoldan çıktığında veya çarptığında son kontrol noktasına dönersin ve sürene üç saniye eklenir. Her finiş puan ve madalya kazandırır. Altın için 5 dakika 45 saniyeyi, gümüş için 7 dakika 5 saniyeyi aşmadan bitir.
+DRİFT YAP, NİTRO DOLDUR, ÇARPANINI KATLA
+Virajlarda kontrollü drift yaparak ve engellerin kıl payı yanından geçerek Nitro barını doldur. Hiç çarpmadan geçtiğin her sektörde puan çarpanını ×2,5'e kadar yükselt. Keskin virajlarda temiz apex bonusu topla ve ralli yardımcı pilot notlarıyla (pace notes) yaklaşan dar köprülere hazırlan.
 
-Rekorun ve son beş finişin cihazında tutulur. Oyun çevrimdışı çalışır. Hesap, reklam veya uygulama içi satın alma yoktur.
+4 FARKLI BİYOM VE YÜZEY FİZİĞİ
+- Kızıl Vadi (Toprak & Çakıl): Dengeli ralli tutuşu, yol kenarında çakıl direnci ve gün batımına dönen gökyüzü.
+- Asma Geçit (Dar Köprüler): Yüksek tutuş ama sıfır hata payı, kenar sürtünmesinde kıvılcım efektleri.
+- Kar Sırtı (Kar & Buz): Düşük sürtünme, kaygan buz yamaları ve ön camda silecekle temizlenen kar taneleri.
+- Ay Geçidi (Gece & Kaya): Kutup ışıkları, dinamik far konisi, parlayan reflektörler ve tepe eşiklerinde süzülme fiziği.
+
+4 ÖZGÜN ARAÇ PROFİLİ
+- Kanyon Ralli (Dengeli): Her zeminde istikrarlı başlangıç aracı.
+- Kaya Buggy (Çevik): Yıldırım hızında ivmelenme ve keskin viraj kabiliyeti.
+- Kar 4x4 (Sağlam): Buzda üstün tutuş ve her etapta ilk engele karşı koruma kalkanı.
+- Ay Prototipi (Hız Odaklı): En yüksek son hız ve güçlü nitro.
+
+6 OYUN MODU VE SINIRSIZ REKABET
+- Tam Yarış (3,6 km · 8 Etap): Kendi rekorunla veya Altın, Gümüş, Bronz hedef hayaletlerle yarış.
+- Kanyon Şampiyonası (Grand Tour): 4 biyomu art arda bağlayan büyük turnuva.
+- Günlük Kanyon (Daily Seed): Her gün dünyadaki tüm oyuncular için birebir aynı üretilen tohumlu pist ve seri sayacı.
+- Sonsuz İz (Endless Trail): Süre kapılarından geçerek artan hızda ve değişen biyomlarda hayatta kal.
+- Kristal Sprinti +: 38 saniyede kristalleri toplayarak süre ve nitro kazan.
+- Antrenman: İstediğin 450 m etabı dilediğin araçla çalış.
+
+ARKADAŞININ HAYALETİYLE YARIŞ (İNTERNETSİZ)
+Finiş ekranından kısa hayalet kodunu kopyalayıp arkadaşlarına gönder; onlar da kodu oyuna yapıştırıp doğrudan senin sürüş izine karşı yarışsın!
+
+ZENGİN KOKPİT, PROSEDÜREL SES VE ESNEK KONTROLLER
+Hareketli direksiyon, RPM takometre, vites göstergesi, dikiz aynası ve çalışan silecekle sürükleyici kokpit kamerası. 4 kontrol şeması: Direksiyon, Ok Tuşları, Tek Parmak Kaydırıcı ve Jiroskop (Eğim). Prosedürel Web Audio motor/drift/köprü sesleri ve titreşim (haptic) geri bildirimi.
+
+GİZLİLİK VE ÇEVRİMDIŞI TASARIM
+İnternetsiz araba oyunu olarak çalışır. Hesap, reklam, takipçi veya uygulama içi satın alma yoktur. Tüm başarımlar, rekorlar ve hayalet sürüş izleri yalnızca cihazında tutulur.
 
 Önerilen kategori
 Oyun / Yarış
 
-Sürüm notu
-Kristal sprintinde 38 saniyeyle başla, her kristalde 3 saniye kazan. Günlük mücadelede tek canla günün etabını tamamla ve kişisel süreni geliştir.
+Sürüm notu (v2.0.0)
+Büyük v2.0.0 güncellemesi!
+- Biyom bazlı yüzey fiziği (buz yamaları, çakıl direnci, Ay Geçidi süzülmesi, köprü kıvılcımları)
+- Drift + Nitro sistemi, Temiz Sektör ×2,5 çarpanı ve Temiz Apex bonusu
+- 4 araç profili: Kanyon Ralli, Kaya Buggy, Kar 4x4 ve Ay Prototipi
+- Yeni modlar: Kanyon Şampiyonası (4 Etap), Sonsuz İz ve tohumlu Günlük Kanyon
+- Altın/Gümüş/Bronz hedef hayaletler ve paylaşılabilir kısa Hayalet Kodu
+- Prosedürel ses motoru (6 vitesli motor, lastik kayma, nitro, köprü tıkırtısı)
+- Zenginleştirilmiş Kokpit (RPM, vites, dikiz aynası, G-kuvveti kamera, hız çizgileri, pace notes)
+- 4 kontrol şeması (Direksiyon, Ok Tuşları, Kaydırıcı, Jiroskop), titreşim ve 12 Başarım!

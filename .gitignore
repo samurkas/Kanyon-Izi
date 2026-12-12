@@ -1,6 +1,8 @@
 build/
+app/build/
 .gradle/
 .idea/
+.vscode/
 local.properties
 *.jks
 *.keystore

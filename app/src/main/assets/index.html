@@ -1,7 +1,143 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#183540"><title>Kanyon İzi</title><link rel="stylesheet" href="style.css"><body><canvas id="world" aria-label="Kanyon yarış parkuru"></canvas><main>
-<section id="menu" class="sheet"><div class="eyebrow"><span id="courseTitle">KIZIL VADİ</span> &nbsp; / &nbsp; ZAMANA KARŞI</div><h1>Kanyon<br><em>İzi.</em></h1><div class="bottom"><div class="strip"><span>3,6 KM</span><span>8 ETAP</span><span>64 ENGEL</span></div><p id="brief">Engellere yakın geçerek seri yap. Her geçişte 25–100 puan kazan.</p><div id="routes" aria-label="Parkur"><button id="sun" aria-pressed="true">Kızıl Vadi</button><button id="moon" aria-pressed="false">Ay Geçidi</button><button id="snow">Kar Sırtı</button></div>
-<div class="setup"><select id="mode" aria-label="Yarış türü"><option value="-1">Tam yarış</option><option value="daily">Günlük mücadele</option><option value="sprint">Kristal sprinti</option></select>
-<select id="paint" aria-label="Araç rengi"><option value="#db5934">Mercan</option><option value="#14a697">Turkuaz</option><option value="#eaa01c">Kehribar</option><option value="#7855c6">Mor</option></select>
-<button id="sound" aria-pressed="false">Motor kapalı</button></div><button id="start">Yarışa başla</button><small id="best"></small><label id="ghostSwitch"><input type="checkbox" id="ghostOn" checked> Hayalet arabayı göster</label><details><summary>Nasıl oynanır? · Gizlilik politikası</summary><p>Antrenmanda seçtiğin 450 metrelik etabı daha düşük hızda dene. Yarışta art arda yakın geçişler puan çarpanını dörde kadar yükseltir. Kamera düğmesi veya C ile kokpite geç. Kokpitte Silecek düğmesi veya V sileceği çalıştırır. Direksiyonu sağa veya sola çevir. Yavaşlamak için fren düğmesini basılı tut. Hata son kontrol noktasına döndürür ve süreye 3 saniye ekler. Altın için 5:45, gümüş için 7:05 içinde bitir. Diğer finişlerde bronz kazanırsın. Bilgisayarda yön oklarıyla dön, boşlukla fren yap.</p><p><strong>Kanyon İzi gizlilik politikası</strong><br>İnternetsiz oynanır. Hesap, reklam ve analiz yoktur. Kişisel veri toplanmaz veya paylaşılmaz. Hayalet sürüş izi, etap süreleri, rekor ve son beş sonuç bu cihazda tutulur. Uygulama verilerini temizleyerek silebilirsin. Destek için mağazadaki geliştirici adresini kullanabilirsin.</p></details></div></section>
-<section id="hud" hidden><div class="top"><div><small id="zone"></small><strong id="clock"></strong></div><div class="view-controls"><button id="wiper" aria-pressed="false" hidden>Silecek</button><button id="camera" aria-pressed="false">Kamera</button><button id="pause" aria-label="Duraklat">Ⅱ</button></div></div><div id="bar"><i></i><b id="ghostMarker" hidden></b></div><div class="row"><span id="dist"></span><span id="chase"></span><span id="speed"></span></div><div id="mission"></div><div id="bonus"></div><div id="split" hidden></div><output id="notice" role="status"></output><div class="controls"><button id="wheel" aria-label="Direksiyon"><span class="spokes"><i></i><i></i><i></i><b>KI</b></span></button><div class="switches"><button id="light" aria-pressed="false">☼ FAR</button><button id="horn">♪ KORNA</button></div><button class="pedal" data-key="brake">FREN</button></div></section>
-<section id="overlay" class="card" hidden><small id="kind"></small><h2 id="heading"></h2><p id="detail"></p><details id="analysis" hidden><summary>Etap sürelerim</summary><div id="times"></div></details><div id="history"></div><button id="primary"></button><button id="restart">Baştan başla</button><button id="secondary">Ana menü</button></section></main><script src="track.js"></script><script src="scene.js"></script><script src="replay.js"></script><script src="game.js"></script></body></html>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183540"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><title>Kanyon İzi</title><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="world" aria-label="Kanyon yarış parkuru"></canvas>
+<main>
+<section id="menu" class="sheet">
+ <div class="hero">
+  <div class="eyebrow"><span id="courseTitle">KIZIL VADİ</span> &nbsp;/&nbsp; <span id="modeEyebrow">ZAMANA KARŞI</span></div>
+  <h1>Kanyon<br><em>İzi.</em></h1>
+  <div class="hero-badges">
+   <button type="button" id="achBtn" class="pill">🏆 <span id="achCount">0/12</span></button>
+   <button type="button" id="ghostImportBtn" class="pill">👻 Hayalet Kodu</button>
+   <span id="streakBadge" class="pill static" hidden></span>
+   <span id="padBadge" class="pill static" hidden>🎮 Kontrolcü</span>
+  </div>
+ </div>
+ <div class="bottom">
+  <div class="strip" id="strip"><span>3,6 KM</span><span>8 ETAP</span><span>64 ENGEL</span></div>
+  <p id="brief">Engellere yakın geç, drift ile nitro doldur ve temiz sektör çarpanını ×2,5'e çıkar.</p>
+  <div id="routes" aria-label="Parkur">
+   <button type="button" id="sun" aria-pressed="true">Kızıl Vadi</button>
+   <button type="button" id="moon" aria-pressed="false">Ay Geçidi</button>
+   <button type="button" id="snow" aria-pressed="false">Kar Sırtı</button>
+  </div>
+  <div id="cars" aria-label="Araç Profili">
+   <button type="button" data-car="rally" aria-pressed="true">Ralli</button>
+   <button type="button" data-car="buggy" aria-pressed="false">Buggy</button>
+   <button type="button" data-car="snowcat" aria-pressed="false">Kar 4x4</button>
+   <button type="button" data-car="lunar" aria-pressed="false">Ay Prot.</button>
+  </div>
+  <small id="carSpec"></small>
+  <div class="setup">
+   <select id="mode" aria-label="Yarış türü">
+    <option value="-1">Tam yarış (3,6 km)</option>
+    <option value="tour">Kanyon Şampiyonası (4 Etap)</option>
+    <option value="daily">Günlük Kanyon (Seed)</option>
+    <option value="endless">Sonsuz İz (Hayatta Kalma)</option>
+    <option value="sprint">Kristal Sprinti +</option>
+   </select>
+   <select id="paint" aria-label="Araç rengi">
+    <option value="#db5934">Mercan</option>
+    <option value="#14a697">Turkuaz</option>
+    <option value="#eaa01c">Kehribar</option>
+    <option value="#7855c6">Mor</option>
+    <option value="#e2f2f7">Buzul</option>
+   </select>
+   <button type="button" id="sound" aria-pressed="true">🔊 Ses</button>
+  </div>
+  <div class="setup setup2">
+   <select id="ghostMode" aria-label="Hayalet rakip">
+    <option value="personal">Hayalet: Kişisel</option>
+    <option value="gold">Hayalet: Altın</option>
+    <option value="silver">Hayalet: Gümüş</option>
+    <option value="bronze">Hayalet: Bronz</option>
+    <option value="friend">Hayalet: Arkadaş</option>
+    <option value="off">Hayalet: Kapalı</option>
+   </select>
+   <select id="controlMode" aria-label="Kontrol şeması">
+    <option value="wheel">Kontrol: Direksiyon</option>
+    <option value="buttons">Kontrol: Ok Tuşları</option>
+    <option value="slider">Kontrol: Kaydırıcı</option>
+    <option value="tilt">Kontrol: Jiroskop</option>
+   </select>
+  </div>
+  <button type="button" id="start">Yarışa başla</button>
+  <small id="best"></small>
+  <details>
+   <summary>Nasıl oynanır? · Gizlilik politikası</summary>
+   <p>Virajlarda kontrollü drift yaparak ve engellere yakın geçerek <strong>Nitro</strong> doldur. Shift, W, Yukarı Ok veya Nitro düğmesiyle ivmelen. Çarpmadan geçilen her sektör puan çarpanını <strong>×2,5</strong>'e kadar yükseltir. Kamera/C kokpite geçer, Silecek/V camı temizler, F farları açar, R anında yeniden başlatır. Gamepad: Sol analog/D-Pad direksiyon, LT/B fren, RT/A nitro, Y kamera, LB far, Start mola. Altın için 5:45, gümüş için 7:05 içinde bitir.</p>
+   <p><strong>Kanyon İzi gizlilik politikası</strong><br>İnternetsiz oynanır. Hesap, reklam ve analiz yoktur. Kişisel veri toplanmaz veya paylaşılmaz. Hayalet sürüş izi, başarımlar, etap süreleri ve rekorlar yalnızca bu cihazda tutulur.</p>
+  </details>
+ </div>
+</section>
+
+<section id="hud" hidden>
+ <div class="top">
+  <div><small id="zone"></small><strong id="clock"></strong></div>
+  <div class="view-controls">
+   <button type="button" id="wiper" aria-pressed="false" hidden>Silecek</button>
+   <button type="button" id="camera" aria-pressed="false">Kamera</button>
+   <button type="button" id="pause" aria-label="Duraklat">Ⅱ</button>
+  </div>
+ </div>
+ <div id="bar"><i></i><b id="ghostMarker" hidden></b></div>
+ <div class="row"><span id="dist"></span><span id="chase"></span><span id="speed"></span></div>
+ <div class="hud-meters">
+  <div id="nitroWrap" aria-label="Nitro seviyesi"><span>N2O</span><div class="nbar"><i id="nitroFill"></i></div></div>
+  <div id="multBadge">×1.0</div>
+  <div id="shieldBadge" hidden>🛡 KALKAN</div>
+ </div>
+ <div id="mission"></div>
+ <div id="pace" hidden></div>
+ <div id="bonus"></div>
+ <div id="split" hidden></div>
+ <output id="notice" role="status"></output>
+ <div id="toast" hidden></div>
+ <div class="controls" data-scheme="wheel">
+  <div class="steer-zone">
+   <button type="button" id="wheel" aria-label="Direksiyon"><span class="spokes"><i></i><i></i><i></i><b>KI</b></span></button>
+   <div id="btnSteer" class="btn-steer" hidden>
+    <button type="button" class="steer-btn" data-key="left" aria-label="Sola dön">◀</button>
+    <button type="button" class="steer-btn" data-key="right" aria-label="Sağa dön">▶</button>
+   </div>
+   <div id="sliderSteer" class="slider-steer" hidden>
+    <div id="sliderTrack"><div id="sliderKnob"></div></div>
+    <small>KAYDIR</small>
+   </div>
+   <div id="tiltSteer" class="tilt-steer" hidden>
+    <div class="tilt-bar"><i id="tiltDot"></i></div>
+    <button type="button" id="tiltZero">Eğim Sıfırla</button>
+   </div>
+  </div>
+  <div class="switches">
+   <button type="button" id="light" aria-pressed="false">☼ FAR</button>
+   <button type="button" id="horn">♪</button>
+  </div>
+  <div class="pedals">
+   <button type="button" class="pedal nitro-pedal" data-key="boost" id="nitroBtn">⚡<br>N2O</button>
+   <button type="button" class="pedal" data-key="brake">FREN</button>
+  </div>
+ </div>
+</section>
+
+<section id="overlay" class="card" hidden>
+ <small id="kind"></small>
+ <h2 id="heading"></h2>
+ <p id="detail"></p>
+ <div id="telemetry" class="telemetry" hidden></div>
+ <details id="analysis" hidden><summary>Etap sürelerim</summary><div id="times"></div></details>
+ <div id="extraBox" hidden></div>
+ <div id="history"></div>
+ <div class="card-actions">
+  <button type="button" id="primary"></button>
+  <button type="button" id="shareGhost" hidden>📋 Hayalet Kodunu Kopyala</button>
+  <button type="button" id="restart">Baştan başla</button>
+  <button type="button" id="secondary">Ana menü</button>
+ </div>
+</section>
+</main>
+<script src="track.js"></script>
+<script src="replay.js"></script>
+<script src="audio.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body></html>
