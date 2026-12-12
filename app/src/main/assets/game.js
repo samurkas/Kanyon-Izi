@@ -3,6 +3,8 @@ const $=id=>document.getElementById(id),keys={left:false,right:false,brake:false
 let race=Trail.create(),phase='menu',last=0,noticeUntil=0,clockRemainder=0,frame=0;
 let book,trace,reference,previousBest;
 let wheelInput=0,wheelPointer=null,previousAngle=0,headlights=false;
+let inside=false,wiper=false;
+try{inside=localStorage.getItem("kanyon.camera")==="cockpit";}catch{}
 function bookKey(){return Trail.snow?'kanyon.snow.1':Trail.night?'kanyon.moon.2':'kanyon.2';}
 function loadBook(){
  book={best:null,recent:[]};previousBest=null;
@@ -142,7 +144,7 @@ function loop(now){
    engine.frequency.value=37+race.v*5;
    engineGain.gain.value=soundOn&&phase==='run'&&!race.lock?.035:0;
   }
-  race.lights=headlights;Scene.draw(race,race.wheel,shadow);$('wheel').style.setProperty('--turn',(race.wheel*120)+'deg');status(shadow);
+  race.lights=headlights;Scene.draw(race,race.wheel,shadow,inside,wiper);$('wheel').style.setProperty('--turn',(race.wheel*120)+'deg');status(shadow);
  }else if(phase==='menu'&&(frame%3===0)){const s=96+4*Math.sin(now/6200);Scene.draw({s,x:Trail.center(s),time:now/1000},0);}
  frame++;requestAnimationFrame(loop);
 }
@@ -156,6 +158,18 @@ function angle(e){const box=wheel.getBoundingClientRect();return Math.atan2(e.cl
 wheel.onpointerdown=e=>{if(wheelPointer!==null)return;e.preventDefault();wheelPointer=e.pointerId;previousAngle=angle(e);wheelInput=race.wheel;wheel.setPointerCapture(e.pointerId);};
 wheel.onpointermove=e=>{if(e.pointerId!==wheelPointer)return;const next=angle(e),delta=next-previousAngle;previousAngle=next;wheelInput=Math.max(-1,Math.min(1,wheelInput+Math.atan2(Math.sin(delta),Math.cos(delta))/(2*Math.PI/3)));};
 wheel.onpointerup=wheel.onpointercancel=wheel.onlostpointercapture=e=>{if(e.pointerId===wheelPointer){wheelPointer=null;wheelInput=0;}};
+function cameraLabels(){
+ $('camera').setAttribute('aria-pressed',String(inside));
+ $('camera').textContent=inside?'Kokpit':'Kamera';
+ $('camera').setAttribute('aria-label',inside?'Takip kamerasına geç':'Kokpit kamerasına geç');
+ $('wiper').hidden=!inside;
+}
+$('camera').onclick=()=>{
+ inside=!inside;cameraLabels();
+ try{localStorage.setItem('kanyon.camera',inside?'cockpit':'chase');}catch{}
+};
+$('wiper').onclick=()=>{wiper=!wiper;$('wiper').setAttribute('aria-pressed',String(wiper));};
+cameraLabels();
 $('light').onclick=()=>{headlights=!headlights;$('light').setAttribute('aria-pressed',String(headlights));};
 let audioContext,engine,engineGain,soundOn=false;
 $('sound').onclick=async()=>{
@@ -178,7 +192,7 @@ async function horn(){try{
  }catch{}}
 $('horn').onclick=horn;
 const mapping={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'brake',ArrowDown:'brake'};
-document.addEventListener('keydown',e=>{if(mapping[e.code]&&phase==='run'){e.preventDefault();input(mapping[e.code],true);}if(e.key==='Escape'&&!e.repeat)goBack();});
+document.addEventListener('keydown',e=>{if(mapping[e.code]&&phase==='run'){e.preventDefault();input(mapping[e.code],true);}if(phase==='run'&&!e.repeat&&e.code==='KeyC')$('camera').click();if(phase==='run'&&!e.repeat&&inside&&e.code==='KeyV')$('wiper').click();if(e.key==='Escape'&&!e.repeat)goBack();});
 document.addEventListener('keyup',e=>{if(mapping[e.code])input(mapping[e.code],false);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseRace();});
 window.addEventListener('blur',pauseRace);

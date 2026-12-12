@@ -1,10 +1,10 @@
 const Scene=(()=>{
  const canvas=document.querySelector('#world'),g=canvas.getContext('2d',{alpha:false});
  let carColor="#db5934";
- let W,H,fx,fy,horizon,eye,origin;
+ let W,H,fx,fy,horizon,eye,origin,cameraDepth=6.8,cameraHeight=4.8,cameraAim=0;
  function resize(){const box=canvas.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
  W=box.width;H=box.height;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);}
- function point(x,s,elevation){const z=Math.max(1,s-origin+6.8);return [W*.5+(x-eye)*fx/z,horizon+(4.8-elevation)*fy/z];}
+ function point(x,s,elevation){const z=Math.max(1,s-origin+cameraDepth);return [W*.5+((x-eye)/z-cameraAim)*fx,horizon+(cameraHeight-elevation)*fy/z];}
  function shape(color,points){g.fillStyle=color;g.beginPath();g.moveTo(...points[0]);for(let i=1;i<points.length;i++)g.lineTo(...points[i]);g.closePath();g.fill();}
  function between(s,t,left,right,y,color){shape(color,[point(left(s),s,y),point(right(s),s,y),point(right(t),t,y),point(left(t),t,y)]);}
  const left=s=>Trail.center(s)-Trail.half(s),right=s=>Trail.center(s)+Trail.half(s);
@@ -94,12 +94,66 @@ const Scene=(()=>{
   for(const [,color,p] of panels)shape(color,p);
   g.restore();
  }
- function draw(r,steer,ghost=null){
+ function cockpit(r,steer,wiper){
+  g.save();
+  g.scale(W/1000,H/500);
+  // The pillars and dashboard frame the road without blocking the racing line.
+  shape('#101a1f',[[0,0],[1000,0],[1000,29],[0,29]]);
+  shape('#152129',[[0,15],[49,15],[88,327],[132,407],[0,453]]);
+  shape('#152129',[[1000,15],[951,15],[912,327],[868,407],[1000,453]]);
+  shape('#647378',[[42,27],[50,27],[94,341],[87,336]]);
+  shape('#647378',[[958,27],[950,27],[906,341],[913,336]]);
+  shape(carColor,[[265,401],[352,366],[655,366],[746,401]]);
+  if(Trail.snow){
+   g.fillStyle='#e1f2f6aa';
+   const sweep=wiper?Math.sin(r.time*4)*.98:0;
+   for(let i=0;i<33;i++){
+    const x=65+(i*139.7)%870,y=40+(i*67.3+r.time*28)%315;
+    if(wiper&&Math.abs(Math.atan2(x-505,380-y)-sweep)<.49)continue;
+    g.fillRect(x,y,2+i%2,2);
+   }
+  }
+  if(wiper){
+   const sweep=Math.sin(r.time*4)*.98;
+   g.save();g.translate(505,379);g.rotate(sweep);
+   g.strokeStyle='#141d22';g.lineWidth=6;
+   g.beginPath();g.moveTo(0,0);g.lineTo(0,-174);g.stroke();
+   g.lineWidth=11;g.beginPath();g.moveTo(0,-129);g.lineTo(0,-244);g.stroke();g.restore();
+  }
+  const dash=g.createLinearGradient(0,363,0,500);
+  dash.addColorStop(0,'#35434a');dash.addColorStop(.3,'#19272f');dash.addColorStop(1,'#0e161b');
+  shape(dash,[[0,392],[275,379],[382,362],[620,362],[735,379],[1000,392],[1000,500],[0,500]]);
+  shape('#111e24',[[374,418],[389,370],[611,370],[627,418]]);
+  g.fillStyle='#b6f6e8';g.font='bold 24px monospace';g.textAlign='center';
+  g.fillText(Math.round(r.v*3.6)+' km/sa',500,397);
+  g.font='bold 12px monospace';
+  g.fillStyle=r.lights?'#aefde2':'#76898f';g.fillText(r.lights?'FAR AÇIK':'FAR KAPALI',462,413);
+  g.fillStyle=r.brake?'#ff9b82':'#76898f';g.fillText(r.brake?'FREN':'SÜRÜŞ',553,413);
+  g.save();g.translate(500,480);g.rotate(steer*2.09);
+  g.scale(H/W*2,1);
+  g.strokeStyle='#78898b';g.lineWidth=16;g.beginPath();g.arc(0,0,53,0,Math.PI*2);g.stroke();
+  g.strokeStyle='#222e34';g.lineWidth=11;g.beginPath();g.arc(0,0,53,0,Math.PI*2);g.stroke();
+  g.strokeStyle='#354249';g.lineWidth=13;g.beginPath();g.moveTo(-52,-8);g.lineTo(0,3);g.lineTo(52,-8);g.moveTo(0,3);g.lineTo(0,53);g.stroke();
+  g.fillStyle=carColor;g.fillRect(-4,-59,8,11);
+  g.fillStyle='#26333b';g.beginPath();g.arc(0,0,18,0,Math.PI*2);g.fill();
+  g.restore();g.restore();
+ }
+ function draw(r,steer,ghost=null,inside=false,wiper=false){
   const crash=r.lock>0?r.crash:null;
   const progress=crash?1-r.lock:0;
   if(crash){r={...r,s:crash.s,x:crash.x,time:crash.time,heading:crash.heading};steer=crash.wheel;}
 
   if(!W)resize();origin=r.s;eye=r.x+.45*Math.sin(r.heading||0);fx=Math.min(W*.73,H*.72);fy=H*.77;horizon=H*.236;
+  cameraDepth=inside?1.05:6.8;
+  cameraHeight=inside?1.65:4.8;
+  cameraAim=inside?Math.tan((r.heading||0)*.73):0;
+  if(inside){
+   horizon=H*.34;
+   if(crash){
+    eye+=crash.dir*(crash.fall?progress*2:Math.sin(progress*23)*.22*(1-progress));
+    cameraHeight-=crash.fall?progress*progress*2:0;
+   }
+  }
   backdrop();
   const step=3,near=Math.floor(origin/step)*step-3,far=near+210;
   let obstacleIndex=Trail.obstacles.length-1;
@@ -137,7 +191,7 @@ const Scene=(()=>{
     for(const gem of r.crystals){
      if(gem.taken||gem.s<s||gem.s>=t||gem.s<origin-.5)continue;
      const [cx,cy]=point(gem.x,gem.s,.85+.12*Math.sin(r.time*4+gem.s));
-     const radius=fx*.39/(gem.s-origin+6.8);
+     const radius=fx*.39/(gem.s-origin+cameraDepth);
      const top=[cx,cy-1.42*radius],bottom=[cx,cy+1.42*radius];
      g.save();g.shadowColor='#36ffdf';g.shadowBlur=10;
      shape('#00695e',[top,[cx+radius,cy],bottom,[cx-radius,cy]]);
@@ -168,10 +222,15 @@ const Scene=(()=>{
     g.fillRect(x,y,1+i%2,1+i%3);
    }
   }
-  if(ghost&&ghost.s>=r.s-1.5&&ghost.s<r.s+150){
-   const pos=point(ghost.x,ghost.s,.5),factor=6.8/(ghost.s-r.s+6.8);
+  if(ghost&&ghost.s>=r.s+(inside?1.8:-1.5)&&ghost.s<r.s+150){
+   const pos=point(ghost.x,ghost.s,.5),factor=6.8/Math.max(1,ghost.s-r.s+cameraDepth);
    const sz=Math.min(W*.057,H*.047)*factor;
    rally(pos[0],pos[1],sz*1.23,0,0,.05,true,false);
+  }
+  if(inside){
+   cockpit(r,steer,wiper);
+   if(crash){g.fillStyle='rgba(12,20,24,'+Math.min(.86,progress)+')';g.fillRect(0,0,W,H);}
+   return;
   }
   let [x,y]=point(r.x,r.s,.08),size=Math.min(W*.072,H*.058);
   const fall=crash&&crash.fall,dir=crash?crash.dir:1;

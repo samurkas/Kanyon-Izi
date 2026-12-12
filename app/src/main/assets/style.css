@@ -18,3 +18,7 @@
 #mission.urgent{color:#ffae85;background:#622c24}
 #routes button:disabled{opacity:.6}
 @media(max-width:530px){#mission:not(:empty){top:110px;font-size:12px}}
+
+.view-controls{display:flex;align-items:center;gap:6px}
+.view-controls button{background:#142e37da;color:white;border:1px solid #dad5b69c;padding:6px 10px;font-size:13px}
+.view-controls button[aria-pressed=true]{border-color:#9df5da;color:#aefde2}
