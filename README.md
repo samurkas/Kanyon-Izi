@@ -1,10 +1,24 @@
+<p align="center">
+  <a href="https://kanyon-izi-samurkas.feyadage2.chatgpt.site">
+    <img src="magaza/Tanitim.png" alt="Kanyon İzi cover art featuring a rally car on a narrow bridge through Red Valley" width="960">
+  </a>
+</p>
+
 # Kanyon İzi
 
-Kanyon İzi is an offline racing game for Android and web browsers. Drive across narrow canyon bridges, chase your ghost, and earn bonuses for close passes.
+An offline racing game for Android and web browsers. Drive through three canyon environments, cross narrow bridges, and chase your fastest run.
 
-[Play in your browser](https://kanyon-izi-samurkas.feyadage2.chatgpt.site)
+**[Play in your browser](https://kanyon-izi-samurkas.feyadage2.chatgpt.site)** · **[Download the Android APK](releases/1.5.0/Kanyon-Izi-1.5.0.apk)** · [Google Play App Bundle](releases/1.5.0/Kanyon-Izi-1.5.0.aab) · [Standalone HTML](releases/1.5.0/Kanyon-Izi-1.5.0.html)
 
-![Crystal Sprint on the canyon track](magaza/06-Sprint.png)
+## Screenshots
+
+| Red Valley · Kızıl Vadi | Moon Pass · Ay Geçidi |
+| :---: | :---: |
+| [![Touch steering on a narrow bridge in Red Valley](magaza/02-Kopru.png)](magaza/02-Kopru.png) | [![Night driving through Moon Pass](magaza/04-Ay-Gecidi.png)](magaza/04-Ay-Gecidi.png) |
+| **Snow Ridge · Kar Sırtı** | **Crystal Sprint** |
+| [![Driving through the snow on Snow Ridge](magaza/05-Kar-Sirti.png)](magaza/05-Kar-Sirti.png) | [![Crystal Sprint countdown and a turquoise crystal on the road](magaza/06-Sprint.png)](magaza/06-Sprint.png) |
+| **Track and mode selection** | **Finish and personal best** |
+| [![Start menu with route and mode selection](magaza/01-Kanyon.png)](magaza/01-Kanyon.png) | [![Race results with a new personal best](magaza/03-Finis.png)](magaza/03-Finis.png) |
 
 ## Game modes
 
@@ -15,13 +29,9 @@ Kanyon İzi is an offline racing game for Android and web browsers. Drive across
 | Crystal Sprint | Start with 38 seconds. Each crystal adds three seconds. Reach the finish before the timer runs out. |
 | Practice | Learn any 450 m stage at a lower speed. |
 
-## Version 1.5.0
+## Android version
 
-- [Android APK](releases/1.5.0/Kanyon-Izi-1.5.0.apk)
-- [Google Play App Bundle](releases/1.5.0/Kanyon-Izi-1.5.0.aab)
-- [Standalone HTML game](releases/1.5.0/Kanyon-Izi-1.5.0.html)
-
-The Android application ID is `tr.samurkas.kanyonizi` and the version code is `6`.
+Version `1.5.0` · Version code `6` · Application ID `tr.samurkas.kanyonizi`
 
 ## Controls
 
